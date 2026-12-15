@@ -51,7 +51,7 @@ class MonitoringResultResponse(BaseModel):
     website_id: int
     time_of_check: datetime
     response_time: int | None
-    updown_status: bool
+    is_up: bool
     http_code: int | None
 
     model_config = ConfigDict(from_attributes=True)

@@ -31,12 +31,12 @@ def is_website_up(url: str) -> bool:
         }
 
 
-def monitor_website(website: Website, db: Session = Depends(get_db)):
+def monitor_website(website: Website, db: Session):
     result = is_website_up(website.url)
 
     monitoring_result = MonitoringResult(
         website_id=website.id,
-        updown_status=result["updown_status"],
+        is_up=result["is_up"],
         http_code=result["http_code"],
         response_time=result["response_time"],
         time_of_check=result["time_of_check"],

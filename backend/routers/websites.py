@@ -87,6 +87,8 @@ def create_website(
                 status_code=409, detail="You are already monitoring this website"
             )
 
+        raise
+
     db.refresh(new_website)
 
     return new_website

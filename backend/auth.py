@@ -19,7 +19,7 @@ ALGORITHM = "HS256"
 def create_access_token(user_id: int):
     payload = {
         "sub": str(user_id),
-        "exp": datetime.now(timezone.utc) + timedelta(minutes=30),
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=90),
     }
 
     token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)

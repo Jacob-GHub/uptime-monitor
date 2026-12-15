@@ -14,7 +14,7 @@ def run_scheduler():
             websites = db.scalars(stmt).all()
 
             for website in websites:
-                monitor_website(website)
+                monitor_website(website, db)
                 website.next_check_at = current_time + timedelta(
                     seconds=website.monitoring_interval
                 )

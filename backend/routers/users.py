@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from database import get_db
 from schemas import UserCreate
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from schemas import UserResponse, UserLogin, TokenResponse
 from models import User
 from pwdlib import PasswordHash
@@ -11,7 +12,7 @@ from auth import create_access_token
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
-@router.post("/", response_model=UserResponse)
+@router.post("/", response_model=UserResponse, status_code=201)
 def create_user(user: UserCreate, db: Session = Depends(get_db)):
     password_hash = PasswordHash.recommended()
 
@@ -20,11 +21,21 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
         username=user.username,
         email=str(user.email),
     )
+    try:
+        db.add(new_user)
+        db.commit()
 
-    db.add(new_user)
-    db.commit()
+    except IntegrityError as e:
+        db.rollback()
+
+        if getattr(e.orig, "sqlstate", None) == "23505":
+            raise HTTPException(
+                status_code=409, detail="Username or email already exists"
+            )
+
+        raise
+
     db.refresh(new_user)
-
     return new_user
 
 
@@ -34,7 +45,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         User.email == user.email,
     )
     existing_user = db.scalars(stmt).first()
-    print("User found:", user if user is not None else "")
+    # print("User found:", user if user is not None else "")
 
     if existing_user is None:
         raise HTTPException(
@@ -46,7 +57,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(
             status_code=401, detail="Invalid email or password credentials"
         )
-    print("passwrod valid")
+    # print("passwrod valid")
 
     token = create_access_token(existing_user.id)
     return {"access_token": token, "token_type": "bearer"}
