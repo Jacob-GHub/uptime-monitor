@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr, ConfigDict, HttpUrl, ValidationError, Field
+from datetime import datetime
 
 
 class UserBase(BaseModel):
@@ -43,3 +44,24 @@ class WebsiteUpdate(BaseModel):
 
 class WebsiteCreate(WebsiteBase):
     pass
+
+
+class MonitoringResultResponse(BaseModel):
+    id: int
+    website_id: int
+    time_of_check: datetime
+    response_time: int | None
+    updown_status: bool
+    http_code: int | None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MonitoringResultStats(BaseModel):
+    total_checks: int
+    successful_checks: int
+    average_latency: float | None
+    failed_checks: int
+    uptime_percentage: float | None
+    current_status: bool | None
+    last_checked_at: datetime | None

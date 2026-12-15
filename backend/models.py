@@ -33,6 +33,7 @@ class Website(Base):
     monitoring_interval = Column(Integer, nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     url = Column(String, nullable=False)
+    next_check_at = Column(DateTime(timezone=True), nullable=False)
 
 
 class MonitoringResult(Base):
