@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from database import get_db
 from schemas import UserCreate
 from sqlalchemy.orm import Session
@@ -39,8 +39,8 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
     return new_user
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(user: UserLogin, db: Session = Depends(get_db)):
+@router.post("/login")
+def login(response: Response, user: UserLogin, db: Session = Depends(get_db)):
     stmt = select(User).where(
         User.email == user.email,
     )
@@ -59,5 +59,22 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         )
     # print("passwrod valid")
 
-    token = create_access_token(existing_user.id)
-    return {"access_token": token, "token_type": "bearer"}
+    access_token = create_access_token(existing_user.id)
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=5400,
+        path="/",
+    )
+
+    return {"message": "successfully logged in"}
+
+
+@router.post("/logout")
+def logout(response: Response):
+    response.delete_cookie(key="access_token", path="/")
+
+    return {"message": "Successfully logged out"}
