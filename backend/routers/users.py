@@ -7,7 +7,7 @@ from schemas import UserResponse, UserLogin, TokenResponse
 from models import User
 from pwdlib import PasswordHash
 from sqlalchemy import select
-from auth import create_access_token
+from auth import create_access_token, get_current_user
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -78,3 +78,8 @@ def logout(response: Response):
     response.delete_cookie(key="access_token", path="/")
 
     return {"message": "Successfully logged out"}
+
+
+@router.get("/me", response_model=UserResponse)
+def read_current_user(user: User = Depends(get_current_user)):
+    return user

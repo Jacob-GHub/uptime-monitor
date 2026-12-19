@@ -12,7 +12,7 @@ app.middleware("http")(csrf_protection)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[TRUSTED_ORIGINS],
+    allow_origins=TRUSTED_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
