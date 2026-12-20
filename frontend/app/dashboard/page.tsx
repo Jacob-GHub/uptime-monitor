@@ -50,7 +50,7 @@ const stats = [
   {
     label: "Total monitors",
     value: "4",
-    color: "text-white",
+    color: "text-black",
   },
   {
     label: "Operational",
@@ -133,63 +133,52 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      {/* Navbar */}
-      <header className="border-b border-zinc-800">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 font-bold text-emerald-400">
-              P
-            </div>
-
-            <span className="text-xl font-bold tracking-tight">Pulse</span>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <span className="hidden text-sm text-zinc-400 sm:block">
-              Dashboard
-            </span>
-
-            <button
-              type="button"
-              className="cursor-pointer rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
-            >
-              Log out
-            </button>
-          </div>
-        </nav>
-      </header>
-
+    <div className="min-h-screen bg-stone-50 text-stone-900">
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl space-y-8 px-6 py-10">
+      <main className="mx-auto max-w-6xl space-y-8 px-6 py-12">
         {/* Page Heading */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Overview</h1>
-
-            <p className="mt-2 text-sm text-zinc-400">
+            <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
+              Overview
+            </h1>
+            <p className="mt-1.5 text-[15px] text-stone-500">
               Monitor your websites and their performance.
             </p>
           </div>
 
           <button
             type="button"
-            className="cursor-pointer rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-900 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 active:scale-[0.98]"
           >
-            + Add monitor
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.25}
+              strokeLinecap="round"
+              className="h-4 w-4"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add monitor
           </button>
         </div>
 
         {/* Statistics */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"
+              className="rounded-xl bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-stone-200/70"
             >
-              <p className="text-sm text-zinc-400">{stat.label}</p>
-
-              <p className={`mt-3 text-3xl font-bold ${stat.color}`}>
+              <p className="text-[13px] font-medium text-stone-500">
+                {stat.label}
+              </p>
+              <p
+                className={`mt-3 font-mono text-[28px] font-semibold leading-none tabular-nums tracking-tight ${stat.color}`}
+              >
                 {stat.value}
               </p>
             </div>
@@ -197,126 +186,139 @@ export default function Dashboard() {
         </div>
 
         {/* Monitors */}
-        <section className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+        <section className="overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-stone-200/70">
           {/* Section Header */}
-          <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-5">
-            <h2 className="text-lg font-semibold">Your monitors</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 px-6 py-4">
+            <div className="flex items-center gap-2">
+              <h2 className="text-[15px] font-semibold">Monitors</h2>
+              <span className="rounded-md bg-stone-100 px-1.5 py-0.5 font-mono text-xs tabular-nums text-stone-500">
+                {monitors.length}
+              </span>
+            </div>
 
-            <span className="text-xs text-zinc-400">Last 24 hours</span>
+            <div className="flex items-center gap-4 text-xs text-stone-500">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-[2px] bg-emerald-500" />
+                Up
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-[2px] bg-rose-500" />
+                Down
+              </span>
+              <span className="hidden text-stone-300 sm:block">·</span>
+              <span className="hidden sm:block">Last 24 hours</span>
+            </div>
           </div>
 
           {/* Monitor List */}
-          <div className="divide-y divide-zinc-800">
+          <div className="divide-y divide-stone-100">
             {monitors.map((monitor) => (
               <div
                 key={monitor.id}
-                className="space-y-5 p-6 transition hover:bg-zinc-800/30"
+                className="group grid gap-4 px-6 py-5 transition hover:bg-stone-50/70 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-center lg:gap-10"
               >
                 {/* Monitor Information */}
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex min-w-0 items-center gap-4">
-                    {/* Website Icon */}
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 font-semibold text-zinc-300">
+                <div className="flex min-w-0 items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-sm font-semibold text-stone-600">
                       {monitor.name.charAt(0)}
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="font-semibold">{monitor.name}</h3>
-
-                      <p className="truncate text-sm text-zinc-500">
+                      <h3 className="truncate text-sm font-medium">
+                        {monitor.name}
+                      </h3>
+                      <p className="truncate text-[13px] text-stone-500">
                         {monitor.url}
                       </p>
                     </div>
                   </div>
 
-                  {/* Status Badge */}
-                  <div
-                    className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${
+                  {/* Status pill */}
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
                       monitor.isUp
-                        ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-red-500/10 text-red-400"
+                        ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20"
+                        : "bg-rose-50 text-rose-700 ring-rose-600/20"
                     }`}
                   >
                     <span
-                      className={`h-2 w-2 rounded-full ${
-                        monitor.isUp ? "bg-emerald-400" : "bg-red-400"
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        monitor.isUp ? "bg-emerald-500" : "bg-rose-500"
                       }`}
                     />
-
                     {monitor.isUp ? "Operational" : "Down"}
-                  </div>
+                  </span>
                 </div>
 
                 {/* Uptime History */}
-                <div className="flex gap-1">
-                  {Array.from({ length: 24 }, (_, index) => (
-                    <div
-                      key={index}
-                      title={`Hour ${index + 1}: ${
-                        monitor.failedChecks.includes(index)
-                          ? "Downtime detected"
-                          : "Operational"
-                      }`}
-                      className={`h-7 flex-1 rounded-sm transition hover:opacity-70 ${
-                        monitor.failedChecks.includes(index)
-                          ? "bg-red-500"
-                          : "bg-emerald-500"
-                      }`}
-                    />
-                  ))}
+                <div className="flex h-8 gap-[3px]">
+                  {Array.from({ length: 24 }, (_, index) => {
+                    const failed = monitor.failedChecks.includes(index);
+                    return (
+                      <div
+                        key={index}
+                        title={`Hour ${index + 1}: ${
+                          failed ? "Downtime detected" : "Operational"
+                        }`}
+                        className={`flex-1 rounded-[3px] transition hover:opacity-70 ${
+                          failed ? "bg-rose-500" : "bg-emerald-500"
+                        }`}
+                      />
+                    );
+                  })}
                 </div>
 
                 {/* Monitor Statistics */}
-                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                  <div className="flex flex-wrap gap-x-6 gap-y-2">
+                <div className="flex items-center justify-between gap-6 lg:justify-end">
+                  <dl className="flex gap-6">
                     <div>
-                      <span className="text-zinc-500">Uptime </span>
-                      <span className="font-medium text-zinc-200">
+                      <dt className="text-xs text-stone-500">Uptime</dt>
+                      <dd className="mt-0.5 font-mono text-sm tabular-nums">
                         {monitor.uptime}%
-                      </span>
+                      </dd>
                     </div>
 
                     <div>
-                      <span className="text-zinc-500">Response </span>
-                      <span className="font-medium text-zinc-200">
+                      <dt className="text-xs text-stone-500">Response</dt>
+                      <dd className="mt-0.5 font-mono text-sm tabular-nums">
                         {monitor.responseTime !== null
-                          ? `${monitor.responseTime} ms`
+                          ? `${monitor.responseTime}ms`
                           : "—"}
-                      </span>
+                      </dd>
                     </div>
 
                     <div className="hidden sm:block">
-                      <span className="text-zinc-500">Interval </span>
-                      <span className="font-medium text-zinc-200">
+                      <dt className="text-xs text-stone-500">Interval</dt>
+                      <dd className="mt-0.5 font-mono text-sm tabular-nums">
                         {monitor.interval}s
-                      </span>
+                      </dd>
                     </div>
-                  </div>
+                  </dl>
 
                   <button
                     type="button"
-                    className="cursor-pointer text-xs font-medium text-zinc-400 transition hover:text-white"
+                    aria-label={`View details for ${monitor.name}`}
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-stone-400 transition hover:bg-stone-100 hover:text-stone-900"
                   >
-                    View details →
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4"
+                    >
+                      <path d="m9 6 6 6-6 6" />
+                    </svg>
                   </button>
                 </div>
               </div>
             ))}
           </div>
         </section>
-
-        {/* History Legend */}
-        <div className="flex justify-end gap-5 text-xs text-zinc-500">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
-            Operational
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-sm bg-red-500" />
-            Downtime
-          </div>
-        </div>
       </main>
     </div>
   );
